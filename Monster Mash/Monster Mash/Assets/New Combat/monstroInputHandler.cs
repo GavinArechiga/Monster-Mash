@@ -9,6 +9,7 @@ public class monstroInputHandler : MonoBehaviour
     PlayerInput playerInput;
     private monstroLocomotion locomotion;
     private monstroPartHandler partHandler;
+    private monstroAttackHandler attackHandler;
     private MonstroUI uiHandler;
     public MonstroUICursor cursorHandler;
     public monstroPart[] mappedMonstroParts = new monstroPart[7];
@@ -33,6 +34,7 @@ public class monstroInputHandler : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         locomotion = GetComponent<monstroLocomotion>();
         partHandler = GetComponent<monstroPartHandler>();
+        attackHandler = GetComponent<monstroAttackHandler>();
         uiHandler = GetComponent<MonstroUI>();
         cursorHandler = GetComponent<MonstroUICursor>();
     }
@@ -89,6 +91,15 @@ public class monstroInputHandler : MonoBehaviour
 
         if (context.started)
         {
+            if (jumpStarted == false)
+            {
+                locomotion.jumpInput();
+            }
+        }
+
+        /*
+        if (context.started)
+        {
             if(jumpStarted == false)
             {
                 StopCoroutine(jumpInputTimer());
@@ -109,7 +120,7 @@ public class monstroInputHandler : MonoBehaviour
             jumpStarted = false;
             jumpMarkedForRecovery = false;
         }
-
+        */
 
     }
 
@@ -295,6 +306,7 @@ public class monstroInputHandler : MonoBehaviour
         StartCoroutine(attackCooldown());
         locomotion.attackEngaged();
         partHandler.attack(mappedMonstroParts[mappedButton], attackMarkedHeavy);
+        attackHandler.startAttackColliders(mappedMonstroParts[mappedButton], attackMarkedHeavy);
 
         if (attackMarkedHeavy)
         {
@@ -337,6 +349,7 @@ public class monstroInputHandler : MonoBehaviour
         }
 
         partHandler.unlockAttackAnimation(currentlyAttackingPart);
+        attackHandler.endAttackColliders();
         currentlyAttackingPart = null;
         attackCooled = true;
         attackMarkedHeavy = false;

@@ -265,10 +265,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   monstroPartDropDown: 4
   lightAttackTypeDropDown: 1
-  lightAttackDamage: 0
+  lightAttackDamage: 10
   heavyAttackTypeDropDown: 1
   heavyStatusEffectDropDown: 0
-  heavyAttackDamage: 0
+  heavyAttackDamage: 50
   bodyPlacementDropDown: 0
   animationControllerTemplate: {fileID: 9100000, guid: 237abf96ed9a51143a93cf35aefa8266,
     type: 2}

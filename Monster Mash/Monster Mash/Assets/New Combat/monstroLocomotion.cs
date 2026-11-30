@@ -111,7 +111,7 @@ public class monstroLocomotion : MonoBehaviour
     public bool isElectricLocked;
     private Vector3 launchDirection;
     private int launchPower = 50;
-    private int lightLaunchPower = 50;
+    private int lightLaunchPower = 55;
     private int HeavyLaunchPower = 100;
 
     //attack movement
@@ -119,6 +119,7 @@ public class monstroLocomotion : MonoBehaviour
     private monstroInputHandler monstroInputs;
     private bool attackLocked;
     private bool rotationLocked;
+    private bool contactMade = false;
     private bool chargedAttackActive;
     private int attackMovementPower = 50;
     private int lightAttackMovement = 50;
@@ -540,9 +541,13 @@ public class monstroLocomotion : MonoBehaviour
 
         if (attackLocked && rotationLocked) //I have engaged an attack and have confirmed an attack rotation
         {
-            attackDirection = -characterRotator.forward;
-            attackDirection = transform.TransformDirection(attackDirection);
-            controller.Move(attackDirection * attackMovementPower * Time.deltaTime);
+            if(contactMade == false)
+            {
+                attackDirection = -characterRotator.forward;
+                attackDirection = transform.TransformDirection(attackDirection);
+                controller.Move(attackDirection * attackMovementPower * Time.deltaTime);
+            }
+
             return;
         }
 
@@ -720,7 +725,7 @@ public class monstroLocomotion : MonoBehaviour
     #region Character Rotation
     private void applyCharacterRotation()
     {
-        if (isStunLocked && launchPower == HeavyLaunchPower)
+        if (isStunLocked)
         {
             Quaternion intendedRotation = Quaternion.LookRotation(launchDirection, Vector3.up);
 
@@ -1055,6 +1060,7 @@ public class monstroLocomotion : MonoBehaviour
     {
         attackLocked = true;
         rotationLocked = false;
+        contactMade = false;
     }
 
     public void activateChargedAttackMovement()
@@ -1064,6 +1070,12 @@ public class monstroLocomotion : MonoBehaviour
 
     public void attackMovementConfirmed(bool isHeavy, string attackType)
     {
+        StartCoroutine(attackMovementTimer(isHeavy, attackType));
+    }
+
+    IEnumerator attackMovementTimer(bool isHeavy, string attackType)
+    {
+        yield return new WaitForSeconds(0.1f);//slight movement delay
         if (attackType == "physical")
         {
             attackLocked = true;
@@ -1085,11 +1097,6 @@ public class monstroLocomotion : MonoBehaviour
             attackMovementPower = 0;
         }
 
-        StartCoroutine(attackMovementTimer(isHeavy, attackType));
-    }
-
-    IEnumerator attackMovementTimer(bool isHeavy, string attackType)
-    {
         if (isHeavy)
         {
             yield return new WaitForSeconds(0.25f);
@@ -1130,7 +1137,13 @@ public class monstroLocomotion : MonoBehaviour
         monstroVisuals.idle();
         attackLocked = false;
         rotationLocked = false;
+        contactMade = false;
         chargedAttackActive = false;
+    }
+
+    public void cancelAttackMovement()
+    {
+        contactMade = true;
     }
 
     #endregion
