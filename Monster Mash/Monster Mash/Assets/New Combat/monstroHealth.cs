@@ -95,6 +95,41 @@ public class monstroHealth : MonoBehaviour
 
         //
 
+        #region Combat Hitbox
+        if (other.gameObject.tag == "Hitbox")
+        {
+            //access info
+            monstroHitBox incomingHitbox = other.gameObject.GetComponent<monstroHitBox>();
+            int damage = 0;
+            string statusEffect = "none";
+
+            if (incomingHitbox.isHeavy)
+            {
+                damage = incomingHitbox.currentlyAttackingPart.heavyAttackDamage;
+                statusEffect = incomingHitbox.currentlyAttackingPart.heavyStatusEffectDropDown.ToString();
+            }
+            else
+            {
+                damage = incomingHitbox.currentlyAttackingPart.lightAttackDamage;
+            }
+
+            //launch and apply damage
+            Vector3 exactHitPoint = other.ClosestPoint(other.transform.position);
+            launchPoint.transform.position = exactHitPoint;
+            locomotion.damageLaunch(launchPoint, false, false);
+            takeDamage(damage);
+
+            //apply status effects
+            if (statusEffect == "fire" && isOnFire == false)
+            {
+                StartCoroutine(takeFireDamage());
+                enteredFireCollider = true;
+            }
+        }
+        #endregion
+
+        #region Stage Hazards
+
         if (other.gameObject.tag == "Hazard") //Hazards just need a trigger box, the hazard tag, and a hazard script
         {
             hazard hazardHandler = other.GetComponent<hazard>();
@@ -172,8 +207,8 @@ public class monstroHealth : MonoBehaviour
             }
 
         }
+        #endregion
 
-        
     }
 
     private void OnTriggerExit(Collider other)
