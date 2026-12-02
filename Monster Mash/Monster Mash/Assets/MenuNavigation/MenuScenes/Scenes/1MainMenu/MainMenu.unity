@@ -24171,7 +24171,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1257166340}
-  m_RootOrder: 22
+  m_RootOrder: 21
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &67648779
 BoxCollider:
@@ -39386,7 +39386,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: I thought what if this hallway was something like an achievement room,
-    where rows of statues get unlocked after performing certain feats
+    where rows of statues get unlocked after performing certain feats.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -92539,13 +92539,14 @@ Transform:
   - {fileID: 230059436}
   - {fileID: 176621303}
   - {fileID: 1015968482}
-  - {fileID: 352087698}
   - {fileID: 465004771}
+  - {fileID: 352087698}
   - {fileID: 1192953014}
   - {fileID: 1220736389}
   - {fileID: 132544037}
   - {fileID: 2145051816}
   - {fileID: 543450653699468567}
+  - {fileID: 543450653653253611}
   - {fileID: 1431488019}
   - {fileID: 64749065}
   - {fileID: 327815396}
@@ -92558,9 +92559,9 @@ Transform:
   - {fileID: 358742674}
   - {fileID: 1493270278}
   - {fileID: 593352534}
-  - {fileID: 543450653653253611}
   - {fileID: 265153553}
   - {fileID: 741892296}
+  - {fileID: 543450652068929713}
   - {fileID: 203725448}
   - {fileID: 1962508255}
   - {fileID: 2037835273}
@@ -92590,7 +92591,7 @@ Transform:
   - {fileID: 164892462}
   - {fileID: 1962843169}
   - {fileID: 1379329381}
-  - {fileID: 543450652068929713}
+  - {fileID: 543450652629566833}
   - {fileID: 26113410}
   - {fileID: 1426393689}
   - {fileID: 1922188978}
@@ -92620,10 +92621,10 @@ Transform:
   - {fileID: 1973851037}
   - {fileID: 1349087730}
   - {fileID: 1544236230}
-  - {fileID: 543450652629566833}
   - {fileID: 543450653071784718}
   - {fileID: 89186937}
   - {fileID: 1646699748}
+  - {fileID: 2066425109}
   - {fileID: 1419858100}
   - {fileID: 1820466444}
   - {fileID: 1749057915}
@@ -92635,8 +92636,8 @@ Transform:
   - {fileID: 545930621}
   - {fileID: 747400706}
   - {fileID: 373609806}
-  - {fileID: 2066425109}
   - {fileID: 104357114}
+  - {fileID: 522026626}
   - {fileID: 219180908}
   - {fileID: 960117189}
   - {fileID: 1448075198}
@@ -92659,9 +92660,8 @@ Transform:
   - {fileID: 1809318535}
   - {fileID: 900238484}
   - {fileID: 1107650026}
-  - {fileID: 522026626}
-  - {fileID: 339145120}
   - {fileID: 1937379334}
+  - {fileID: 339145120}
   - {fileID: 1872694029}
   - {fileID: 90657018}
   - {fileID: 1439074911}
@@ -92737,13 +92737,13 @@ Transform:
   - {fileID: 371779660}
   - {fileID: 1028554609}
   - {fileID: 2123359217}
+  - {fileID: 1416841548}
   - {fileID: 14976593}
   - {fileID: 2114701202}
   - {fileID: 587989457}
   - {fileID: 1645445341}
   - {fileID: 53458896}
   - {fileID: 589285545}
-  - {fileID: 1416841548}
   - {fileID: 1959372331}
   - {fileID: 1780532974}
   m_Father: {fileID: 0}
@@ -189063,7 +189063,7 @@ Transform:
   - {fileID: 950389126}
   - {fileID: 1649210958}
   m_Father: {fileID: 239537396}
-  m_RootOrder: 55
+  m_RootOrder: 54
   m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!1 &465432355
 GameObject:
@@ -214628,7 +214628,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 239537396}
-  m_RootOrder: 174
+  m_RootOrder: 152
   m_LocalEulerAnglesHint: {x: 18.872, y: 130.401, z: 0}
 --- !u!114 &522026627
 MonoBehaviour:
@@ -226996,7 +226996,7 @@ Transform:
   m_Children:
   - {fileID: 579796830}
   m_Father: {fileID: 1893542051}
-  m_RootOrder: 17
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &569789647
 CapsuleCollider:
@@ -233028,7 +233028,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1257166340}
-  m_RootOrder: 13
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &577132684
 MeshRenderer:
@@ -278400,7 +278400,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1257166340}
-  m_RootOrder: 12
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &705633000
 MonoBehaviour:
@@ -328232,7 +328232,7 @@ Transform:
   - {fileID: 675625022}
   - {fileID: 810820449}
   m_Father: {fileID: 1662738074}
-  m_RootOrder: 10
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1001 &813987394
 PrefabInstance:
@@ -498840,11 +498840,11 @@ Transform:
   - {fileID: 99312792}
   - {fileID: 130751523}
   - {fileID: 750300355}
+  - {fileID: 705632999}
+  - {fileID: 577132683}
   - {fileID: 97419806}
   - {fileID: 1855818546}
   - {fileID: 1661605837}
-  - {fileID: 705632999}
-  - {fileID: 577132683}
   - {fileID: 1886530578}
   - {fileID: 496866023}
   - {fileID: 1683562756}
@@ -498852,8 +498852,8 @@ Transform:
   - {fileID: 641300332}
   - {fileID: 237957757}
   - {fileID: 703160787}
-  - {fileID: 31819484}
   - {fileID: 67648778}
+  - {fileID: 31819484}
   m_Father: {fileID: 0}
   m_RootOrder: 24
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -541456,10 +541456,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2051049934}
+  - {fileID: 1636006063}
   - {fileID: 2045555177}
   - {fileID: 1338267020}
   - {fileID: 647603397}
-  - {fileID: 1636006063}
   - {fileID: 2005360369}
   - {fileID: 2015075268}
   m_Father: {fileID: 1893542051}
@@ -543792,7 +543792,7 @@ Transform:
   - {fileID: 1391327121}
   - {fileID: 1166155601}
   m_Father: {fileID: 239537396}
-  m_RootOrder: 258
+  m_RootOrder: 252
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1417265011
 GameObject:
@@ -628859,7 +628859,7 @@ Transform:
   m_Children:
   - {fileID: 742310664}
   m_Father: {fileID: 1409880459}
-  m_RootOrder: 4
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &1636006064
 MeshRenderer:
@@ -635565,8 +635565,8 @@ Transform:
   - {fileID: 680054181}
   - {fileID: 281147043}
   - {fileID: 1547971642}
-  - {fileID: 1208031612}
   - {fileID: 813821823}
+  - {fileID: 1208031612}
   - {fileID: 659310029}
   - {fileID: 560337427}
   m_Father: {fileID: 0}
@@ -683499,7 +683499,7 @@ Transform:
   m_Children:
   - {fileID: 1563915613}
   m_Father: {fileID: 1893542051}
-  m_RootOrder: 16
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &1807066130
 CapsuleCollider:
@@ -717090,14 +717090,14 @@ Transform:
   - {fileID: 531552620}
   - {fileID: 1448118056}
   - {fileID: 655308928}
+  - {fileID: 1807066129}
   - {fileID: 662422531}
+  - {fileID: 569789646}
   - {fileID: 99061704}
   - {fileID: 1681808246}
   - {fileID: 932292157}
   - {fileID: 907187597}
   - {fileID: 402577606}
-  - {fileID: 1807066129}
-  - {fileID: 569789646}
   - {fileID: 272944645}
   - {fileID: 1583064078}
   - {fileID: 117540435}
@@ -732935,7 +732935,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 239537396}
-  m_RootOrder: 176
+  m_RootOrder: 175
   m_LocalEulerAnglesHint: {x: 18.872, y: 130.401, z: 0}
 --- !u!114 &1937379335
 MonoBehaviour:
@@ -773568,7 +773568,7 @@ Transform:
   - {fileID: 131451758}
   - {fileID: 1100619111}
   m_Father: {fileID: 239537396}
-  m_RootOrder: 150
+  m_RootOrder: 139
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!1 &2067259260
 GameObject:
@@ -796621,7 +796621,7 @@ Transform:
   - {fileID: 1946064738751099976}
   - {fileID: 89013438427925018}
   m_Father: {fileID: 239537396}
-  m_RootOrder: 105
+  m_RootOrder: 76
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!4 &543450652108509137
 Transform:
@@ -796803,7 +796803,7 @@ Transform:
   - {fileID: 1946064738166854024}
   - {fileID: 89013437909102554}
   m_Father: {fileID: 239537396}
-  m_RootOrder: 135
+  m_RootOrder: 106
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!4 &543450652657007546
 Transform:
@@ -797259,7 +797259,7 @@ Transform:
   - {fileID: 1946064739190532370}
   - {fileID: 89013439066462016}
   m_Father: {fileID: 239537396}
-  m_RootOrder: 73
+  m_RootOrder: 61
   m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!4 &543450653670420157
 Transform:
