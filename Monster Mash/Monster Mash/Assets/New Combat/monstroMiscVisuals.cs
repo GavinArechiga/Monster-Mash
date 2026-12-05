@@ -4,10 +4,16 @@ using UnityEngine;
 
 public class monstroMiscVisuals : MonoBehaviour
 {
+    //player ring
+    public Color[] playerColors;
+    public SpriteRenderer[] playerRingSpriteRenderers;
+    public GameObject playerRing;
     public Transform groundCheck;
-    public GameObject playerRingPrefab;
-    private GameObject playerRing;
+    public Quaternion angledGroundCheckRotation;
+    private Animator playerRingAnimator;
+    //public GameObject playerRingPrefab;
     private bool playerRingActive = true;
+    private float lastYPosition;
 
     //effects
     public ParticleSystem burningEffect;
@@ -16,24 +22,64 @@ public class monstroMiscVisuals : MonoBehaviour
     public ParticleSystem destroyedMonsterEffect;
     public GameObject destroyedBrainBall;
 
+    private void Awake()
+    {
+        playerRingAnimator = playerRing.GetComponent<Animator>();
+    }
+
     void Update()
     {
         if (playerRing != null)
         {
             RaycastHit detectedGroundPoint;
 
-            if (Physics.Raycast(groundCheck.position, Vector3.down, out detectedGroundPoint, 100))
+            if (Physics.Raycast(groundCheck.position, -groundCheck.up, out detectedGroundPoint, 30))
             {
-                Vector3 normalizedPlayerPoint = new Vector3(detectedGroundPoint.point.x, detectedGroundPoint.point.y + 0.2f, detectedGroundPoint.point.z);
+                #region Player Ring Position
+                if (Vector3.Distance(detectedGroundPoint.point, groundCheck.position) > 1)
+                {
+                    Vector3 normalizedPlayerPoint = new Vector3(detectedGroundPoint.point.x, detectedGroundPoint.point.y + 2f, detectedGroundPoint.point.z);
+                    playerRing.transform.position = Vector3.Lerp(playerRing.transform.position, normalizedPlayerPoint, 0.4f);
+                    lastYPosition = playerRing.transform.position.y;
+                }
+                else
+                {
+                    Vector3 normalizedPlayerPoint = new Vector3(detectedGroundPoint.point.x, detectedGroundPoint.point.y + 0.5f, detectedGroundPoint.point.z);
+                    playerRing.transform.position = Vector3.Lerp(playerRing.transform.position, normalizedPlayerPoint, 0.4f);
+                    lastYPosition = playerRing.transform.position.y;
+                }
+                #endregion
 
-                playerRing.transform.position = normalizedPlayerPoint;
+                #region Player Ring Slope Rotation
+                if (detectedGroundPoint.collider.gameObject.layer == LayerMask.NameToLayer("Slope"))
+                {
+                    Quaternion slopeRotation = Quaternion.FromToRotation(playerRing.transform.up, detectedGroundPoint.normal) * playerRing.transform.rotation;
+                    playerRing.transform.rotation = Quaternion.Slerp(playerRing.transform.rotation, slopeRotation, 0.35f);
+                }
+                else if (detectedGroundPoint.collider.gameObject.layer == LayerMask.NameToLayer("Ground"))
+                {
+                    playerRing.transform.localRotation = Quaternion.Slerp(playerRing.transform.localRotation, Quaternion.identity, 0.4f);
+                }
+                #endregion
+            }
+            else
+            {
+                playerRing.transform.position = Vector3.Lerp(playerRing.transform.position, new Vector3(playerRing.transform.position.x, lastYPosition, playerRing.transform.position.z), 0.4f);
+                playerRing.transform.localRotation = Quaternion.Slerp(playerRing.transform.localRotation, Quaternion.identity, 0.4f);
             }
         }
     }
 
     public void generatePlayerRing()
     {
-        playerRing = Instantiate(playerRingPrefab);
+        //playerRing = Instantiate(playerRingPrefab);
+        int playerNumber = this.GetComponent<monstroIndex>().playerIndex;
+
+        for (int i = 0; i < playerRingSpriteRenderers.Length; i++)
+        {
+            playerRingSpriteRenderers[i].color = playerColors[playerNumber - 1];
+        }
+
         hidePlayerRing();
     }
 
@@ -45,6 +91,41 @@ public class monstroMiscVisuals : MonoBehaviour
     public void showPlayerRing()
     {
         playerRing.SetActive(true);
+    }
+
+    public void anglePlayerRing()
+    {
+        groundCheck.transform.localRotation = Quaternion.Slerp(groundCheck.transform.localRotation, angledGroundCheckRotation, 0.1f);
+    }
+
+    public void centerPlayerRing()
+    {
+        groundCheck.transform.localRotation = Quaternion.Slerp(groundCheck.transform.localRotation, Quaternion.identity, 0.1f);
+    }
+
+    private void resetTriggers()
+    {
+        playerRingAnimator.ForceResetTriggers();
+    }
+
+    public void startAttackAim(string attackType)
+    {
+        if(attackType == "physical")
+        {
+            physicalAttackAim();
+        }
+    }
+
+    private void physicalAttackAim()
+    {
+        resetTriggers();
+        playerRingAnimator.SetTrigger("Physical Aim");
+    }
+
+    public void endAttackAim()
+    {
+        resetTriggers();
+        playerRingAnimator.SetTrigger("Attack");
     }
 
     public void playFireEffect()

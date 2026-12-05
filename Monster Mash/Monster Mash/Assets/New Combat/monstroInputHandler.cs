@@ -10,6 +10,7 @@ public class monstroInputHandler : MonoBehaviour
     private monstroLocomotion locomotion;
     private monstroPartHandler partHandler;
     private monstroAttackHandler attackHandler;
+    private monstroMiscVisuals monstroVisualsMisc;
     private MonstroUI uiHandler;
     public MonstroUICursor cursorHandler;
     public monstroPart[] mappedMonstroParts = new monstroPart[7];
@@ -17,6 +18,7 @@ public class monstroInputHandler : MonoBehaviour
     private int currentlyAttackingPartIndex;
     private float heavyDetectionTime = 0.2f; //how long should a press be before it registers as a heavy
     private bool attackMarkedHeavy;
+    private float attackPower = 0.1f;
     private bool attackStarted = false;
     private bool attackCooled = true;
     private bool jumpStarted = false;
@@ -25,6 +27,7 @@ public class monstroInputHandler : MonoBehaviour
     private float heavyAttackCooldownTime = 0.5f;//0.5
     private float lightAttackCooldownTime = 0.25f;//0.2
     private float jumpRecoveryCooldownTime = 1f;
+
 
     private bool inInteractionZone = false;
     private hubInteractionTrigger currentPotentialInteraction;
@@ -35,6 +38,7 @@ public class monstroInputHandler : MonoBehaviour
         locomotion = GetComponent<monstroLocomotion>();
         partHandler = GetComponent<monstroPartHandler>();
         attackHandler = GetComponent<monstroAttackHandler>();
+        monstroVisualsMisc = GetComponent<monstroMiscVisuals>();
         uiHandler = GetComponent<MonstroUI>();
         cursorHandler = GetComponent<MonstroUICursor>();
     }
@@ -291,33 +295,13 @@ public class monstroInputHandler : MonoBehaviour
     private void attackStart(int mappedButton)
     {
         attackStarted = true;
+        attackPower = 0.1f;
         currentlyAttackingPart = mappedMonstroParts[mappedButton];
         currentlyAttackingPartIndex = mappedButton;
         partHandler.windUp(currentlyAttackingPart);
         partHandler.lockAttackAnimation(currentlyAttackingPart);
         StartCoroutine(buttonPressTimer());
-    }
-
-    private void attackRelease(int mappedButton)
-    {
-        if (attackStarted == false) return;
-
-        StopCoroutine(buttonPressTimer());
-        StartCoroutine(attackCooldown());
-        locomotion.attackEngaged();
-        partHandler.attack(mappedMonstroParts[mappedButton], attackMarkedHeavy);
-        attackHandler.startAttackColliders(mappedMonstroParts[mappedButton], attackMarkedHeavy);
-
-        if (attackMarkedHeavy)
-        {
-            locomotion.attackMovementConfirmed(attackMarkedHeavy, mappedMonstroParts[mappedButton].heavyAttackTypeDropDown.ToString());
-        }
-        else
-        {
-            locomotion.attackMovementConfirmed(attackMarkedHeavy, mappedMonstroParts[mappedButton].lightAttackTypeDropDown.ToString());
-        }
-
-        attackStarted = false;
+        StartCoroutine(attackPowerUp());
     }
 
     IEnumerator buttonPressTimer()
@@ -329,9 +313,44 @@ public class monstroInputHandler : MonoBehaviour
         {
             attackMarkedHeavy = true;
             locomotion.attackEngaged();
+            monstroVisualsMisc.startAttackAim(currentlyAttackingPart.heavyAttackTypeDropDown.ToString());
             yield return new WaitForSeconds(heavyDetectionTime);//additional time here reduces stuttering with model
             locomotion.activateChargedAttackMovement();
         }
+    }
+
+    IEnumerator attackPowerUp()
+    {
+        yield return new WaitForSeconds(0.1f);
+        if(attackPower < 1 && attackPower != 1)
+        {
+            attackPower = attackPower + 0.1f;
+            StartCoroutine(attackPowerUp());
+        }
+    }
+
+    private void attackRelease(int mappedButton)
+    {
+        if (attackStarted == false) return;
+
+        StopCoroutine(buttonPressTimer());
+        StopCoroutine(attackPowerUp());
+        StartCoroutine(attackCooldown());
+        locomotion.attackEngaged();
+        partHandler.attack(mappedMonstroParts[mappedButton], attackMarkedHeavy);
+        attackHandler.startAttackColliders(mappedMonstroParts[mappedButton], attackMarkedHeavy);
+
+        if (attackMarkedHeavy)
+        {
+            locomotion.attackMovementConfirmed(attackMarkedHeavy, mappedMonstroParts[mappedButton].heavyAttackTypeDropDown.ToString(), attackPower);
+            monstroVisualsMisc.endAttackAim();
+        }
+        else
+        {
+            locomotion.attackMovementConfirmed(attackMarkedHeavy, mappedMonstroParts[mappedButton].lightAttackTypeDropDown.ToString(), 0);
+        }
+
+        attackStarted = false;
     }
 
     IEnumerator attackCooldown()
@@ -353,6 +372,7 @@ public class monstroInputHandler : MonoBehaviour
         currentlyAttackingPart = null;
         attackCooled = true;
         attackMarkedHeavy = false;
+        attackPower = 0.1f;
         locomotion.attackCleanup();
     }
 

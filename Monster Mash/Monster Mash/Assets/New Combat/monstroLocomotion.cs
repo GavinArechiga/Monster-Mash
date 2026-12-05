@@ -27,8 +27,8 @@ public class monstroLocomotion : MonoBehaviour
     private int brawler_PostBounceGroundJumps = 0;
     private int brawler_PostBounceMidAirJumps = 1;
     private float brawler_WalkSpeed = 20f;
-    private float brawler_RunSpeed = 30f;
-    private float brawler_JumpPower = 10f;
+    private float brawler_RunSpeed = 32f;
+    private float brawler_JumpPower = 12f;
     private float brawler_Gravity = -120f;
 
     //aviator
@@ -121,13 +121,14 @@ public class monstroLocomotion : MonoBehaviour
     private bool rotationLocked;
     private bool contactMade = false;
     private bool chargedAttackActive;
-    private int attackMovementPower = 50;
-    private int lightAttackMovement = 50;
-    private int heavyAttackMovement = 100;
+    private float attackMovementPower = 50;
+    private float lightAttackMovement = 50;
+    private float heavyAttackMovement = 100;
     private Vector3 attackDirection;
 
     //visual
     public Transform characterRotator;
+    private monstroMiscVisuals monstroVisualsMisc;
 
     //Status Effects
     private bool onFire = false;
@@ -146,6 +147,7 @@ public class monstroLocomotion : MonoBehaviour
         controller = GetComponent<CharacterController>();
         monstroInputs = GetComponent<monstroInputHandler>();
         monstroVisuals = GetComponent<monstroPartHandler>();
+        monstroVisualsMisc = GetComponent<monstroMiscVisuals>();
         updateLocomotionStats();
         resetCharacterRotation();
         velocity.x = 0f;
@@ -635,6 +637,15 @@ public class monstroLocomotion : MonoBehaviour
                 monstroVisuals.fall();
             }
 
+            if(moveSpeed == defaultRunSpeed)
+            {
+                monstroVisualsMisc.anglePlayerRing();
+            }
+            else
+            {
+                monstroVisualsMisc.centerPlayerRing();
+            }
+
             if(slowFallOn && (velocity.y == 0 || velocity.y < 0)) //slow fall while getting ready to use recovery
             {
                 if (velocity.y > -120)
@@ -719,6 +730,7 @@ public class monstroLocomotion : MonoBehaviour
         }
 
         updateLastSolidPosition();
+        monstroVisualsMisc.centerPlayerRing();
     }
     #endregion
 
@@ -884,7 +896,7 @@ public class monstroLocomotion : MonoBehaviour
     {
         StopCoroutine(damageLaunchDelay());
         StopCoroutine(electricLaunchDelay());
-        StopCoroutine(attackMovementTimer(false, "null"));
+        StopCoroutine(attackMovementTimer(false, "null", 0));
 
         if (requiresReverseLaunch)
         {
@@ -941,7 +953,7 @@ public class monstroLocomotion : MonoBehaviour
     {
         StopCoroutine(damageLaunchDelay());
         StopCoroutine(electricLaunchDelay());
-        StopCoroutine(attackMovementTimer(false, "null"));
+        StopCoroutine(attackMovementTimer(false, "null", 0));
 
         if (requiresReverseLaunch)
         {
@@ -1000,7 +1012,7 @@ public class monstroLocomotion : MonoBehaviour
     {
         StopCoroutine(damageLaunchDelay());
         StopCoroutine(electricLaunchDelay());
-        StopCoroutine(attackMovementTimer(false, "null"));
+        StopCoroutine(attackMovementTimer(false, "null", 0));
 
         if (requiresReverseLaunch)
         {
@@ -1061,6 +1073,7 @@ public class monstroLocomotion : MonoBehaviour
         attackLocked = true;
         rotationLocked = false;
         contactMade = false;
+        slowFallOn = true;
     }
 
     public void activateChargedAttackMovement()
@@ -1068,12 +1081,12 @@ public class monstroLocomotion : MonoBehaviour
         chargedAttackActive = true;
     }
 
-    public void attackMovementConfirmed(bool isHeavy, string attackType)
+    public void attackMovementConfirmed(bool isHeavy, string attackType, float attackPower)
     {
-        StartCoroutine(attackMovementTimer(isHeavy, attackType));
+        StartCoroutine(attackMovementTimer(isHeavy, attackType, attackPower));
     }
 
-    IEnumerator attackMovementTimer(bool isHeavy, string attackType)
+    IEnumerator attackMovementTimer(bool isHeavy, string attackType, float attackPower)
     {
         yield return new WaitForSeconds(0.1f);//slight movement delay
         if (attackType == "physical")
@@ -1085,11 +1098,11 @@ public class monstroLocomotion : MonoBehaviour
 
             if (isHeavy)
             {
-                attackMovementPower = heavyAttackMovement;
+                attackMovementPower = (heavyAttackMovement * 1.5f) * attackPower;
             }
             else
             {
-                attackMovementPower = lightAttackMovement;
+                attackMovementPower = (lightAttackMovement * 1.5f);
             }
         }
         else
@@ -1099,11 +1112,11 @@ public class monstroLocomotion : MonoBehaviour
 
         if (isHeavy)
         {
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.25f/1.5f);
         }
         else
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.1f/1.5f);
         }
 
         if (attackType == "physical")
@@ -1130,6 +1143,7 @@ public class monstroLocomotion : MonoBehaviour
         //attackLocked = false;
         rotationLocked = false;
         moveSpeed = runSpeed;
+        slowFallOn = false;
     }
 
     public void attackCleanup()
@@ -1139,6 +1153,7 @@ public class monstroLocomotion : MonoBehaviour
         rotationLocked = false;
         contactMade = false;
         chargedAttackActive = false;
+        slowFallOn = false;
     }
 
     public void cancelAttackMovement()
