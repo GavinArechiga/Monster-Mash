@@ -16,6 +16,8 @@ public class monstroMiscVisuals : MonoBehaviour
     private float lastYPosition;
 
     //effects
+    public ParticleSystem jumpEffect;
+    public ParticleSystem landEffect;
     public ParticleSystem burningEffect;
     public ParticleSystem electricEffect;
     public ParticleSystem lostLimbEffect;
@@ -27,7 +29,7 @@ public class monstroMiscVisuals : MonoBehaviour
         playerRingAnimator = playerRing.GetComponent<Animator>();
     }
 
-    void Update()
+    private void LateUpdate()
     {
         if (playerRing != null)
         {
@@ -36,7 +38,7 @@ public class monstroMiscVisuals : MonoBehaviour
             if (Physics.Raycast(groundCheck.position, -groundCheck.up, out detectedGroundPoint, 30))
             {
                 #region Player Ring Position
-                if (Vector3.Distance(detectedGroundPoint.point, groundCheck.position) > 1)
+                if (Vector3.Distance(detectedGroundPoint.point, groundCheck.position) > 2)
                 {
                     Vector3 normalizedPlayerPoint = new Vector3(detectedGroundPoint.point.x, detectedGroundPoint.point.y + 2f, detectedGroundPoint.point.z);
                     playerRing.transform.position = Vector3.Lerp(playerRing.transform.position, normalizedPlayerPoint, 0.4f);
@@ -126,6 +128,16 @@ public class monstroMiscVisuals : MonoBehaviour
     {
         resetTriggers();
         playerRingAnimator.SetTrigger("Attack");
+    }
+
+    public void playJumpEffect()
+    {
+        jumpEffect.Play();
+    }
+
+    public void playLandEffect()
+    {
+        landEffect.Play();
     }
 
     public void playFireEffect()

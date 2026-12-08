@@ -370,6 +370,7 @@ public class monstroLocomotion : MonoBehaviour
             if (isGrounded)
             {
                 monstroVisuals.jump();
+                monstroVisualsMisc.playJumpEffect();
                 groundJumpsLeft = groundJumpsLeft - 1;
             }
             else
@@ -731,6 +732,7 @@ public class monstroLocomotion : MonoBehaviour
 
         updateLastSolidPosition();
         monstroVisualsMisc.centerPlayerRing();
+        monstroVisualsMisc.playLandEffect();
     }
     #endregion
 
