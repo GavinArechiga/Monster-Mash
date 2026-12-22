@@ -26,8 +26,8 @@ public class monstroLocomotion : MonoBehaviour
     private int brawler_midAirJumps = 1;
     private int brawler_PostBounceGroundJumps = 0;
     private int brawler_PostBounceMidAirJumps = 1;
-    private float brawler_WalkSpeed = 20f;
-    private float brawler_RunSpeed = 32f;
+    private float brawler_WalkSpeed = 25f;
+    private float brawler_RunSpeed = 35f;
     private float brawler_JumpPower = 12f;
     private float brawler_Gravity = -120f;
 
@@ -69,7 +69,8 @@ public class monstroLocomotion : MonoBehaviour
     public bool playerLock = true;
     private float moveSpeed = 30f;
     private float walkSpeed = 20f;
-    private float runSpeed = 35f;//40
+    private float runSpeed = 35f;
+    private bool needsToDropSpeed = false;
     private float chargedAttackWalkSpeed = 10f;
     bool needsMovementAnimationRefresh = false;
     private Vector3 moveDirection = Vector3.zero;
@@ -77,7 +78,7 @@ public class monstroLocomotion : MonoBehaviour
 
     //Gravity
     public Transform groundCheck;
-    private bool isGrounded;
+    public bool isGrounded;
     private float groundDistance = 1f;//originally 0.4f
     public LayerMask groundMask;
     public LayerMask slopeMask;
@@ -265,7 +266,9 @@ public class monstroLocomotion : MonoBehaviour
                     {
                         if (isGrounded)
                         {
+                            needsToDropSpeed = false;
                             monstroVisuals.run(false);
+                            monstroVisualsMisc.playRunEffect();
                         }
 
                         moveSpeed = chargedAttackWalkSpeed;
@@ -276,10 +279,20 @@ public class monstroLocomotion : MonoBehaviour
             }
             else
             {
-                if (moveSpeed != 0)
+                if (needsToDropSpeed == false)
                 {
-                    moveSpeed = 0;
-                    monstroVisuals.idle();
+                    //moveSpeed = 0;
+                    needsToDropSpeed = true;
+
+                    if (isGrounded)
+                    {
+                        monstroVisuals.idle();
+                    }
+                    else
+                    {
+                        monstroVisuals.fall();
+                    }
+                    monstroVisualsMisc.stopRunEffect();
                 }
             }
 
@@ -303,7 +316,9 @@ public class monstroLocomotion : MonoBehaviour
 
                 if (isGrounded)
                 {
+                    needsToDropSpeed = false;
                     monstroVisuals.run(false);
+                    monstroVisualsMisc.playRunEffect();
                 }
 
                 needsMovementAnimationRefresh = false;
@@ -318,7 +333,9 @@ public class monstroLocomotion : MonoBehaviour
 
                 if (isGrounded)
                 {
+                    needsToDropSpeed = false;
                     monstroVisuals.walk(false);
+                    monstroVisualsMisc.stopRunEffect();
                 }
 
                 needsMovementAnimationRefresh = false;
@@ -327,22 +344,45 @@ public class monstroLocomotion : MonoBehaviour
         else
         {
 
-            if (moveSpeed != 0)
+            if (needsToDropSpeed == false)
             {
-                moveSpeed = 0;
-                monstroVisuals.idle();
+                if(moveSpeed == defaultRunSpeed)
+                {
+                    needsToDropSpeed = true;
+                }
+                else
+                {
+                    moveSpeed = 0;
+                }
+
+                if (isGrounded)
+                {
+                    monstroVisuals.idle();
+                }
+                else
+                {
+                    monstroVisuals.fall();
+                }
+
+                monstroVisualsMisc.stopRunEffect();
             }
         }
 
+        /*
         //this makes sure that there's no weird miscommunication between the idle, run, and walk animations after attacks
         if(moveSpeed == defaultRunSpeed && monstroVisuals.currentAnimation != "run" && isGrounded)
         {
+            needsToDropSpeed = false;
             monstroVisuals.run(false);
+            monstroVisualsMisc.playRunEffect();
         }
         else if (moveSpeed == defaultWalkSpeed && monstroVisuals.currentAnimation != "walk" && isGrounded)
         {
+            needsToDropSpeed = false;
             monstroVisuals.walk(false);
+            monstroVisualsMisc.stopRunEffect();
         }
+        */
     }
 
     #endregion
@@ -371,6 +411,7 @@ public class monstroLocomotion : MonoBehaviour
             {
                 monstroVisuals.jump();
                 monstroVisualsMisc.playJumpEffect();
+                monstroVisualsMisc.stopRunEffect();
                 groundJumpsLeft = groundJumpsLeft - 1;
             }
             else
@@ -461,7 +502,7 @@ public class monstroLocomotion : MonoBehaviour
         slowFallOn = true;
     }
 
-    public void recover()
+    public void gizmo()
     {
         if (recoverCooled == false) return;
 
@@ -554,13 +595,29 @@ public class monstroLocomotion : MonoBehaviour
             return;
         }
 
-        //if all that is false and we're just moving around
-        moveDirection = new Vector3(inputVector.x, 0, inputVector.y);
-        moveDirection = transform.TransformDirection(moveDirection);
-        moveDirection *= moveSpeed;
-        controller.Move(moveDirection * Time.deltaTime);
+        if (needsToDropSpeed)
+        {
+            moveSpeed = moveSpeed - 0.50f;
 
+            moveDirection = -characterRotator.forward;
+            moveDirection = transform.TransformDirection(moveDirection);
+            moveDirection *= moveSpeed;
+            controller.Move(moveDirection * Time.deltaTime);
 
+            if (moveSpeed == 0 || moveSpeed < 0)
+            {
+                needsToDropSpeed = false;
+                moveSpeed = 0;
+            }
+        }
+        else
+        {
+            //if all that is false and we're just moving around
+            moveDirection = new Vector3(inputVector.x, 0, inputVector.y);
+            moveDirection = transform.TransformDirection(moveDirection);
+            moveDirection *= moveSpeed;
+            controller.Move(moveDirection * Time.deltaTime);
+        }
     }
 
     #region Gravity
@@ -732,7 +789,16 @@ public class monstroLocomotion : MonoBehaviour
 
         updateLastSolidPosition();
         monstroVisualsMisc.centerPlayerRing();
-        monstroVisualsMisc.playLandEffect();
+
+        //
+        if(moveSpeed == defaultRunSpeed)
+        {
+            monstroVisualsMisc.playRunEffect();
+        }
+        else
+        {
+            monstroVisualsMisc.playLandEffect();
+        }
     }
     #endregion
 
@@ -744,6 +810,11 @@ public class monstroLocomotion : MonoBehaviour
             Quaternion intendedRotation = Quaternion.LookRotation(launchDirection, Vector3.up);
 
             characterRotator.transform.rotation = Quaternion.RotateTowards(characterRotator.transform.rotation, intendedRotation, 800 * Time.deltaTime);
+            return;
+        }
+
+        if (moveSpeed == 0)
+        {
             return;
         }
 
@@ -1150,7 +1221,15 @@ public class monstroLocomotion : MonoBehaviour
 
     public void attackCleanup()
     {
-        monstroVisuals.idle();
+        if (isGrounded)
+        {
+            monstroVisuals.idle();
+        }
+        else
+        {
+            monstroVisuals.fall();
+        }
+
         attackLocked = false;
         rotationLocked = false;
         contactMade = false;

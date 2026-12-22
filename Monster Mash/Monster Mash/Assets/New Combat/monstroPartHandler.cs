@@ -219,6 +219,24 @@ public class monstroPartHandler : MonoBehaviour
         }
     }
 
+    public void startCrouch()
+    {
+        for (int i = 0; i < myMonstroParts.Length; i++)
+        {
+            myMonstroParts[i].playCrouch();
+            currentAnimation = "crouch";
+        }
+    }
+
+    public void endCrouch()
+    {
+        for (int i = 0; i < myMonstroParts.Length; i++)
+        {
+            myMonstroParts[i].cancelCrouch();
+            currentAnimation = "idle";
+        }
+    }
+
     public void windUp(monstroPart attackingPart)
     {
         attackingPart.playWindUp();
@@ -389,6 +407,22 @@ public class monstroPartHandler : MonoBehaviour
         for (int i = 0; i < myMonstroParts.Length; i++)
         {
             myMonstroParts[i].endStatusEffectReaction();
+        }
+    }
+
+    public void fart()
+    {
+        for (int i = 0; i < myMonstroParts.Length; i++)
+        {
+            myMonstroParts[i].playFart();
+        }
+    }
+
+    public void dance()
+    {
+        for (int i = 0; i < myMonstroParts.Length; i++)
+        {
+            myMonstroParts[i].playDance();
         }
     }
 

@@ -116,6 +116,42 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""D Pad Up"",
+                    ""type"": ""Button"",
+                    ""id"": ""68afc6e2-f19e-41c6-a97e-f8b8b0740440"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""D Pad Down"",
+                    ""type"": ""Button"",
+                    ""id"": ""3b0e3fc8-614a-4155-afc7-0a8231316b86"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""D Pad Right"",
+                    ""type"": ""Button"",
+                    ""id"": ""3a296f50-c47b-462f-8050-2883511bb53b"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""D Pad Left"",
+                    ""type"": ""Button"",
+                    ""id"": ""d2f3c164-40f4-4b06-961b-db370bc46658"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -226,6 +262,50 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Right Trigger"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2dd719d9-5e85-4b15-a073-96b43ab29e9a"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""D Pad Down"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c4b6c099-42e3-4d01-9652-d21de50972f1"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""D Pad Right"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""685059fa-c36a-4de0-8f78-134ac11dc503"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""D Pad Up"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""12598844-5112-45be-b601-ffdd4a024e38"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""D Pad Left"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -650,6 +730,10 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
         m_MonstroFighter_RightBumper = m_MonstroFighter.FindAction("Right Bumper", throwIfNotFound: true);
         m_MonstroFighter_LeftTrigger = m_MonstroFighter.FindAction("Left Trigger", throwIfNotFound: true);
         m_MonstroFighter_RightTrigger = m_MonstroFighter.FindAction("Right Trigger", throwIfNotFound: true);
+        m_MonstroFighter_DPadUp = m_MonstroFighter.FindAction("D Pad Up", throwIfNotFound: true);
+        m_MonstroFighter_DPadDown = m_MonstroFighter.FindAction("D Pad Down", throwIfNotFound: true);
+        m_MonstroFighter_DPadRight = m_MonstroFighter.FindAction("D Pad Right", throwIfNotFound: true);
+        m_MonstroFighter_DPadLeft = m_MonstroFighter.FindAction("D Pad Left", throwIfNotFound: true);
         // Monstro Interaction
         m_MonstroInteraction = asset.FindActionMap("Monstro Interaction", throwIfNotFound: true);
         m_MonstroInteraction_Movement = m_MonstroInteraction.FindAction("Movement", throwIfNotFound: true);
@@ -746,6 +830,10 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_MonstroFighter_RightBumper;
     private readonly InputAction m_MonstroFighter_LeftTrigger;
     private readonly InputAction m_MonstroFighter_RightTrigger;
+    private readonly InputAction m_MonstroFighter_DPadUp;
+    private readonly InputAction m_MonstroFighter_DPadDown;
+    private readonly InputAction m_MonstroFighter_DPadRight;
+    private readonly InputAction m_MonstroFighter_DPadLeft;
     public struct MonstroFighterActions
     {
         private @MonstroControls m_Wrapper;
@@ -760,6 +848,10 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
         public InputAction @RightBumper => m_Wrapper.m_MonstroFighter_RightBumper;
         public InputAction @LeftTrigger => m_Wrapper.m_MonstroFighter_LeftTrigger;
         public InputAction @RightTrigger => m_Wrapper.m_MonstroFighter_RightTrigger;
+        public InputAction @DPadUp => m_Wrapper.m_MonstroFighter_DPadUp;
+        public InputAction @DPadDown => m_Wrapper.m_MonstroFighter_DPadDown;
+        public InputAction @DPadRight => m_Wrapper.m_MonstroFighter_DPadRight;
+        public InputAction @DPadLeft => m_Wrapper.m_MonstroFighter_DPadLeft;
         public InputActionMap Get() { return m_Wrapper.m_MonstroFighter; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -799,6 +891,18 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
             @RightTrigger.started += instance.OnRightTrigger;
             @RightTrigger.performed += instance.OnRightTrigger;
             @RightTrigger.canceled += instance.OnRightTrigger;
+            @DPadUp.started += instance.OnDPadUp;
+            @DPadUp.performed += instance.OnDPadUp;
+            @DPadUp.canceled += instance.OnDPadUp;
+            @DPadDown.started += instance.OnDPadDown;
+            @DPadDown.performed += instance.OnDPadDown;
+            @DPadDown.canceled += instance.OnDPadDown;
+            @DPadRight.started += instance.OnDPadRight;
+            @DPadRight.performed += instance.OnDPadRight;
+            @DPadRight.canceled += instance.OnDPadRight;
+            @DPadLeft.started += instance.OnDPadLeft;
+            @DPadLeft.performed += instance.OnDPadLeft;
+            @DPadLeft.canceled += instance.OnDPadLeft;
         }
 
         private void UnregisterCallbacks(IMonstroFighterActions instance)
@@ -833,6 +937,18 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
             @RightTrigger.started -= instance.OnRightTrigger;
             @RightTrigger.performed -= instance.OnRightTrigger;
             @RightTrigger.canceled -= instance.OnRightTrigger;
+            @DPadUp.started -= instance.OnDPadUp;
+            @DPadUp.performed -= instance.OnDPadUp;
+            @DPadUp.canceled -= instance.OnDPadUp;
+            @DPadDown.started -= instance.OnDPadDown;
+            @DPadDown.performed -= instance.OnDPadDown;
+            @DPadDown.canceled -= instance.OnDPadDown;
+            @DPadRight.started -= instance.OnDPadRight;
+            @DPadRight.performed -= instance.OnDPadRight;
+            @DPadRight.canceled -= instance.OnDPadRight;
+            @DPadLeft.started -= instance.OnDPadLeft;
+            @DPadLeft.performed -= instance.OnDPadLeft;
+            @DPadLeft.canceled -= instance.OnDPadLeft;
         }
 
         public void RemoveCallbacks(IMonstroFighterActions instance)
@@ -1128,6 +1244,10 @@ public partial class @MonstroControls: IInputActionCollection2, IDisposable
         void OnRightBumper(InputAction.CallbackContext context);
         void OnLeftTrigger(InputAction.CallbackContext context);
         void OnRightTrigger(InputAction.CallbackContext context);
+        void OnDPadUp(InputAction.CallbackContext context);
+        void OnDPadDown(InputAction.CallbackContext context);
+        void OnDPadRight(InputAction.CallbackContext context);
+        void OnDPadLeft(InputAction.CallbackContext context);
     }
     public interface IMonstroInteractionActions
     {

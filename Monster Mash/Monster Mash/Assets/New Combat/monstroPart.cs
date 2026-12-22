@@ -72,6 +72,7 @@ public class monstroPart : MonoBehaviour
         public AnimationClip jumpAnimation;
         public AnimationClip doubleJumpAnimation;
         public AnimationClip landAnimation;
+        public AnimationClip crouchAnimation;
         public AnimationClip windUpAnimation;
         public AnimationClip lightAttackAnimation;
         public AnimationClip altLightAttackAnimation;
@@ -83,6 +84,8 @@ public class monstroPart : MonoBehaviour
         public AnimationClip dissolveAnimation;
         public AnimationClip burningAnimation;
         public AnimationClip electrocutionAnimation;
+        public AnimationClip fartAnimation;
+        public AnimationClip danceAnimation;
     }
 
     [Header("Monstro Part Info")]
@@ -159,6 +162,11 @@ public class monstroPart : MonoBehaviour
             instancedAnimator["land"] = animationSystem.landAnimation;
         }
 
+        if (animationSystem.crouchAnimation != null)
+        {
+            instancedAnimator["crouch"] = animationSystem.crouchAnimation;
+        }
+
         if (animationSystem.windUpAnimation != null)
         {
             instancedAnimator["wind up"] = animationSystem.windUpAnimation;
@@ -212,6 +220,16 @@ public class monstroPart : MonoBehaviour
         if (animationSystem.electrocutionAnimation != null)
         {
             instancedAnimator["electrocution"] = animationSystem.electrocutionAnimation;
+        }
+
+        if (animationSystem.fartAnimation != null)
+        {
+            instancedAnimator["fart"] = animationSystem.fartAnimation;
+        }
+
+        if (animationSystem.danceAnimation != null)
+        {
+            instancedAnimator["dance"] = animationSystem.danceAnimation;
         }
 
         monstroPartAnimator.runtimeAnimatorController = instancedAnimator;
@@ -465,6 +483,28 @@ public class monstroPart : MonoBehaviour
         monstroPartAnimator.SetBool("isGrounded", true);
     }
 
+    public void playCrouch()
+    {
+        if (monstroPartAnimator == null) return;
+        if (isAttacking) return;
+        if (isRemoved) return;
+        if (animationSystem.crouchAnimation == null) return;
+        cleanAnimations();
+
+        monstroPartAnimator.SetTrigger("crouch");
+    }
+
+    public void cancelCrouch()
+    {
+        if (monstroPartAnimator == null) return;
+        if (isAttacking) return;
+        if (isRemoved) return;
+        if (animationSystem.crouchAnimation == null) return;
+        cleanAnimations();
+
+        monstroPartAnimator.SetTrigger("crouchCancel");
+    }
+
     public void playWindUp()
     {
         if (monstroPartAnimator == null) return;
@@ -611,5 +651,25 @@ public class monstroPart : MonoBehaviour
 
         monstroPartAnimator.SetBool("onFire", false);
         monstroPartAnimator.SetTrigger("remove status");
+    }
+
+    public void playFart()
+    {
+        if (monstroPartAnimator == null) return;
+        if (isRemoved) return;
+        if (animationSystem.fartAnimation == null) return;
+        cleanAnimations();
+
+        monstroPartAnimator.SetTrigger("fart");
+    }
+
+    public void playDance()
+    {
+        if (monstroPartAnimator == null) return;
+        if (isRemoved) return;
+        if (animationSystem.danceAnimation == null) return;
+        cleanAnimations();
+
+        monstroPartAnimator.SetTrigger("dance");
     }
 }

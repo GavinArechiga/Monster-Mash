@@ -27,6 +27,8 @@ public class monstroInputHandler : MonoBehaviour
     private float heavyAttackCooldownTime = 0.5f;//0.5
     private float lightAttackCooldownTime = 0.25f;//0.2
     private float jumpRecoveryCooldownTime = 1f;
+    private bool isCrouched = false;
+    private bool isMoving = false;
 
 
     private bool inInteractionZone = false;
@@ -79,15 +81,24 @@ public class monstroInputHandler : MonoBehaviour
 
     #endregion
 
-    #region Movement, Jumping, and Recovery
+    #region Movement (LS)
     public void OnMove(CallbackContext context)
     {
         if (locomotion.playerLock || locomotion.isStunLocked || locomotion.isElectricLocked) return;
-        //if (attackCooled == false) return;
 
         locomotion.movementInput(context.ReadValue<Vector2>());
+        isMoving = true;
+
+        if (context.canceled)
+        {
+            isMoving = false;
+        }
     }
 
+
+    #endregion
+
+    #region Jump (A)
     public void OnJump(CallbackContext context)
     {
         if (locomotion.playerLock || locomotion.isStunLocked || locomotion.isElectricLocked) return;
@@ -98,60 +109,74 @@ public class monstroInputHandler : MonoBehaviour
             if (jumpStarted == false)
             {
                 locomotion.jumpInput();
+                isCrouched = false;
             }
         }
+    }
+    #endregion
 
-        /*
+    #region Gizmo, Emotes, and Crouch (D-Pad)
+    public void OnGizmo(CallbackContext context)
+    {
+        if (locomotion.playerLock || locomotion.isStunLocked || locomotion.isElectricLocked) return;
+        if (locomotion.isGrounded == false) return;
+        if (attackStarted) return;
+
         if (context.started)
         {
-            if(jumpStarted == false)
-            {
-                StopCoroutine(jumpInputTimer());
-                StartCoroutine(jumpInputTimer());
-                jumpStarted = true;
-            }
+            locomotion.gizmo();
         }
-
-        if (context.canceled && jumpMarkedForRecovery == false)
-        {
-            locomotion.jumpInput();
-            jumpStarted = false;
-            jumpMarkedForRecovery = false;
-        }
-        else if (context.canceled && jumpMarkedForRecovery)
-        {
-            locomotion.recover();
-            jumpStarted = false;
-            jumpMarkedForRecovery = false;
-        }
-        */
 
     }
 
-    private void jumpStart()
+    public void OnEmoteLeft(CallbackContext context)
     {
-        
-    }
+        if (locomotion.playerLock || locomotion.isStunLocked || locomotion.isElectricLocked) return;
+        if (locomotion.isGrounded == false) return;
+        if (attackStarted || isMoving) return;
 
-    private void jumpRelease()
-    {
-       
-    }
-
-    IEnumerator jumpInputTimer()
-    {
-        jumpMarkedForRecovery = false;
-        yield return new WaitForSeconds(heavyDetectionTime);
-        if (jumpStarted)
+        if (context.started)
         {
-            jumpMarkedForRecovery = true;
+            monstroVisualsMisc.playDanceEffect();
+            partHandler.dance();
         }
     }
 
+    public void OnEmoteRight(CallbackContext context)
+    {
+        if (locomotion.playerLock || locomotion.isStunLocked || locomotion.isElectricLocked) return;
+        if (locomotion.isGrounded == false) return;
+        if (attackStarted || isMoving) return;
+
+        if (context.started)
+        {
+            monstroVisualsMisc.playFartEffect();
+            partHandler.fart();
+        }
+    }
+
+    public void OnCrouch(CallbackContext context)
+    {
+        if (locomotion.playerLock || locomotion.isStunLocked || locomotion.isElectricLocked) return;
+        if (locomotion.isGrounded == false) return;
+        if (attackStarted || isMoving) return;
+
+        if (context.started)
+        {
+            isCrouched = true;
+            partHandler.startCrouch();
+        }
+
+        if (context.canceled && isCrouched)
+        {
+            isCrouched = false;
+            partHandler.endCrouch();  
+        }
+    }
 
     #endregion
 
-    #region Combat Functions
+    #region Attacks (X, Y, B, RT, LT, RB, LB)
     public void OnButtonEast(CallbackContext context)
     {
         int buttonIndex = 0;
@@ -295,6 +320,7 @@ public class monstroInputHandler : MonoBehaviour
     private void attackStart(int mappedButton)
     {
         attackStarted = true;
+        isCrouched = false;
         attackPower = 0.1f;
         currentlyAttackingPart = mappedMonstroParts[mappedButton];
         currentlyAttackingPartIndex = mappedButton;
