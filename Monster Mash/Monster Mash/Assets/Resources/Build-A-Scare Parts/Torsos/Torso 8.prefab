@@ -1154,6 +1154,7 @@ MonoBehaviour:
     doubleJumpAnimation: {fileID: 7400000, guid: 1abc2286d69886d48b70d83558c1dd53,
       type: 2}
     landAnimation: {fileID: 7400000, guid: 5b65c2c957cb20945834a37acf6cdcb7, type: 2}
+    crouchAnimation: {fileID: 7400000, guid: fbb17f14648369f4a9634a8986696d35, type: 2}
     windUpAnimation: {fileID: 7400000, guid: 34b0a5e8f652a384b9a55f448054ddc4, type: 2}
     lightAttackAnimation: {fileID: 7400000, guid: a193e3c852f5a924798b1f9559d9222c,
       type: 2}
@@ -1169,6 +1170,8 @@ MonoBehaviour:
     burningAnimation: {fileID: 7400000, guid: c4c0f6d06cd550947a7c2d95e610427f, type: 2}
     electrocutionAnimation: {fileID: 7400000, guid: 6679403d47125334fa0980e0840f1e0b,
       type: 2}
+    fartAnimation: {fileID: 7400000, guid: ee577313eab8b8445ae243c1ebbf337e, type: 2}
+    danceAnimation: {fileID: 7400000, guid: 48d090bbb78b3e54685d83a788b259cc, type: 2}
   myMeshes: []
   mySkinnedMeshes:
   - {fileID: 3165837356781460807}

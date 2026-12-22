@@ -18,8 +18,13 @@ public class monstroMiscVisuals : MonoBehaviour
     //effects
     public ParticleSystem jumpEffect;
     public ParticleSystem landEffect;
+    public ParticleSystem runEffect;
+    public ParticleSystem startRunEffect;
     public ParticleSystem burningEffect;
     public ParticleSystem electricEffect;
+    public ParticleSystem fartEffect;
+    public ParticleSystem danceEffect;
+    public Animation discoBall;
     public ParticleSystem lostLimbEffect;
     public ParticleSystem destroyedMonsterEffect;
     public GameObject destroyedBrainBall;
@@ -140,6 +145,18 @@ public class monstroMiscVisuals : MonoBehaviour
         landEffect.Play();
     }
 
+    public void playRunEffect()
+    {
+        startRunEffect.Stop();
+        runEffect.Play();
+        startRunEffect.Play();
+    }
+
+    public void stopRunEffect()
+    {
+        runEffect.Stop();
+    }
+
     public void playFireEffect()
     {
         burningEffect.Play();
@@ -158,6 +175,17 @@ public class monstroMiscVisuals : MonoBehaviour
     public void stopElectricEffect()
     {
         electricEffect.Stop();
+    }
+
+    public void playFartEffect()
+    {
+        fartEffect.Play();
+    }
+
+    public void playDanceEffect()
+    {
+        danceEffect.Play();
+        discoBall.Play();
     }
 
     public void playLostLimbEffect()
