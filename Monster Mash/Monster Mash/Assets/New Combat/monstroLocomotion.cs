@@ -962,6 +962,23 @@ public class monstroLocomotion : MonoBehaviour
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Ball")
+        {
+            Rigidbody ballPhysics = collision.collider.attachedRigidbody;
+
+            if (ballPhysics != null)
+            {
+                Vector3 forceDirection = collision.gameObject.transform.position - transform.position;
+                forceDirection.y = 0;
+                forceDirection.Normalize();
+
+                ballPhysics.AddForceAtPosition(forceDirection * 8, transform.position, ForceMode.Impulse);
+            }
+        }
+    }
+
     #endregion
 
     #region Damage Launching and Effects
